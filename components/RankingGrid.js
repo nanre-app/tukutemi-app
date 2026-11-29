@@ -131,10 +131,10 @@ export default function RankingGrid({ themeId, moreHref, canPost = true }) {
             <div className={`slot info${first ? ' slot--first' : ''}`}>
               {post ? (
                 <>
-                  <div className="info__user">
+                  <Link href={`/creator/${post.user_id}`} className="info__user user-link">
                     <Avatar profile={profile} />
                     <span className="info__name">{name}</span>
-                  </div>
+                  </Link>
                   <p className="info__line">得点:{scoreText}</p>
                   <p className="info__line">日時:{formatDateTime(post.created_at)}</p>
                   {first && <ScoreDetail detail={post.score_detail} />}

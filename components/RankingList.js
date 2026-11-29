@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { supabase, getImageUrl } from '@/lib/supabaseClient';
 
@@ -91,7 +92,11 @@ export default function RankingList({ themeId }) {
               alt={`${rank}位の作品`}
               loading="lazy"
             />
-            <span className="ranking__name">{name}</span>
+            <span className="ranking__name">
+              <Link href={`/creator/${post.user_id}`} className="user-link">
+                {name}
+              </Link>
+            </span>
             <span className="ranking__score">
               {hasScore ? (
                 <>

@@ -1268,3 +1268,51 @@ img {
     bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
 }
+/* ===== クリエイターページ・ユーザーへのリンク ===== */
+.user-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.user-link:hover {
+  text-decoration: underline;
+}
+
+.back-button {
+  margin-bottom: 16px;
+}
+
+.creator__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 8px 0 12px;
+}
+
+.creator__stat {
+  margin: 0;
+}
+
+.creator__stat dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.creator__stat dd {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+/* 自己紹介文(140字)用の枠。あとで文章を入れる */
+.creator__bio {
+  min-height: 5em;
+  margin: 0;
+  padding: 10px 12px;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
