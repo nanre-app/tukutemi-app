@@ -1316,3 +1316,29 @@ img {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* ---------- 自己紹介文 ---------- */
+.mypage__bio-form {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.mypage__bio-input {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.mypage__bio-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+}
+
+/* 改行をそのまま表示し、長い文字列も枠からはみ出さない */
+.creator__bio {
+  margin: 12px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

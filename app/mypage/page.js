@@ -13,6 +13,7 @@ const POST_BUCKET = 'post-images';
 const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
 const AVATAR_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 const NAME_MAX = 20;
+const BIO_MAX = 140;
 
 function formatDateTime(value) {
   return new Date(value).toLocaleString('ja-JP', {
@@ -40,6 +41,7 @@ export default function MyPage() {
   const [currentThemeId, setCurrentThemeId] = useState(null);
 
   const [nameInput, setNameInput] = useState('');
+  const [bioInput, setBioInput] = useState('');
   const [message, setMessage] = useState(null); // { type: 'error' | 'notice', text }
   const [busy, setBusy] = useState(false);
 
@@ -107,6 +109,7 @@ export default function MyPage() {
       setUser(currentUser);
       setProfile(profileRes.data ?? null);
       setNameInput(profileRes.data?.username ?? '');
+      setBioInput(profileRes.data?.bio ?? '');
       setPosts(myPosts);
       setThemes(themeMap);
       setCurrentThemeId(nowThemeId);
@@ -177,6 +180,44 @@ export default function MyPage() {
     setProfile(data[0]);
     setNameInput(data[0].username);
     setMessage({ type: 'notice', text: `ユーザー名を「${data[0].username}」に変更しました。` });
+  }
+
+  // 自己紹介文の変更
+  async function handleSaveBio(e) {
+    e.preventDefault();
+    const next = bioInput.trim();
+
+    if (next.length > BIO_MAX) {
+      setMessage({ type: 'error', text: `自己紹介文は${BIO_MAX}文字以内で入力してください。` });
+      return;
+    }
+    if (next === (profile?.bio ?? '')) {
+      setMessage({ type: 'notice', text: '自己紹介文は変わっていません。' });
+      return;
+    }
+
+    setBusy(true);
+    setMessage(null);
+    const { data, error } = await supabase
+      .from('profiles')
+      .update({ bio: next === '' ? null : next })
+      .eq('id', user.id)
+      .select('id, username, avatar_url, bio');
+    setBusy(false);
+
+    if (error) {
+      console.error(error);
+      setMessage({ type: 'error', text: `自己紹介文を保存できませんでした。${errorDetail(error)}` });
+      return;
+    }
+    if (!data || data.length === 0) {
+      setMessage({ type: 'error', text: 'プロフィールの行が更新されませんでした(0件更新)。' });
+      return;
+    }
+
+    setProfile(data[0]);
+    setBioInput(data[0].bio ?? '');
+    setMessage({ type: 'notice', text: '自己紹介文を保存しました。' });
   }
 
   // アイコン画像の変更
@@ -354,6 +395,28 @@ export default function MyPage() {
             </div>
           </form>
           <p className="muted mypage__email">{user.email}</p>
+                    <form className="mypage__bio-form" onSubmit={handleSaveBio}>
+            <label className="field__label" htmlFor="bio">
+              自己紹介文(クリエイターページに表示されます)
+            </label>
+            <textarea
+              id="bio"
+              className="field__input mypage__bio-input"
+              rows={4}
+              value={bioInput}
+              maxLength={BIO_MAX}
+              placeholder="得意なジャンルや、お仕事のご連絡先などを書けます"
+              onChange={(e) => setBioInput(e.target.value)}
+            />
+            <div className="mypage__bio-foot">
+              <span className="muted">
+                {bioInput.length} / {BIO_MAX}
+              </span>
+              <button type="submit" className="button" disabled={busy}>
+                保存
+              </button>
+            </div>
+          </form>
         </div>
 
         <button type="button" className="button button--ghost" onClick={handleLogout}>

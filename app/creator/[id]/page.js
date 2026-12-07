@@ -34,7 +34,7 @@ export default function CreatorPage() {
       const [profileRes, postsRes] = await Promise.all([
         supabase
           .from('profiles')
-          .select('id, username, avatar_url')
+          .select('id, username, avatar_url, bio')
           .eq('id', userId)
           .maybeSingle(),
         supabase
@@ -160,8 +160,11 @@ export default function CreatorPage() {
             </div>
           </dl>
 
-          {/* 自己紹介文(140字まで)の場所。いまは枠だけ */}
-          <p className="creator__bio muted">自己紹介文(準備中)</p>
+          {profile.bio ? (
+            <p className="creator__bio">{profile.bio}</p>
+          ) : (
+            <p className="creator__bio muted">自己紹介文はまだありません。</p>
+          )}
         </div>
       </section>
 
